@@ -1,49 +1,62 @@
-**Only required for DIY builds!**  
-Instructions on how to get precompiled P1-dongle firmware loaded on your ESP32.
-## Using binaries
-The easiest (and preferred) way of loading the firmware on your ESP32 is by using the pre-compiled binaries, which you can find in the [/bin](https://github.com/realto-energy/connect-p1dongle-firmware/tree/main/bin) folder. You will need the `connect-p1dongle-merged-flash.bin` file.
+Instructions on how to setup the Arduino IDE to edit and compile the firmware on your own.
 
-These binaries are compiled for a ESP32-PICO-D4 with a flash size of at least 4MB. If you have another ESP32 microcontroller, you will need to compile them yourself (see [Build: compiling instructions](https://github.com/realto-energy/connect-p1dongle-firmware/wiki/Build:-compiling-instructions)).
+### Prerequisites
+_This guide is aimed towards Windows users, but the instructions are general enough to be useful for users of other OS'es as well._
+* Arduino IDE 1.8.19
+* arduino-esp32 core 2.0.7
+* Modified [WiFiClientSecure library](https://github.com/realto-energy/connect-p1dongle-firmware/tree/main/WiFiClientSecure)
+> The default WiFiClientSecure doesn't support TLS certificate bundle streaming from SPIFFS
+* GitHub CLI or Desktop
+> This guide uses Github CLI
 
-Note that in order to download binaries from Github, you need to click the `Download` button after opening them.  
-![](images/flash_flashtool_download.PNG)
-### Using the Espressif Flash Download Tool (Windows)
-Espressif provides a graphical tool to transfer firmware to and from a ESP-microcontroller. You can download it from [their website](https://www.espressif.com/en/support/download/other-tools).
-
-Unzip the file, and open the flash download tool executable inside.
->Depending on your Windows install, you might get some security warnings and/or require admin privileges
-
-In the dialogue box, select `chipType: ESP32` and click `OK`  
-
-![](images/flash_flashtool_dialogue.PNG)
-
-In the following screen, be sure to select the right `COM` port your ESP32 is attached to, and set the `BAUD` rate to 115200. We recommend to click `ERASE` first, so any existing firmware and data on your ESP32 are deleted.
-
-After clicking `ERASE`, wait for the green box to display `FINISH`.  
-
-Next you need to add the firmware file and set the right memory location on the ESP32 to flash them to.
-- `connect-p1dongle-merged-flash.bin`@ 0x0000
-
-All other options should be left like in the example above.
-
-Click `START`. The firmware is now being uploaded. This can take a few minutes.
-
-After the green box displays `FINISH` again you need to restart the ESP32, e.g. by pressing the reset button on the side if you use an M5 ATOM.
-
-The firmware loading is now complete. You can close the ESP32 download tool. If using an M5 ATOM, the LED should first turn red, then green. This means the firmware flashing has executed successfully.
-
-### Using esptool (Windows, Mac, Linux)
-[esptool](https://github.com/espressif/esptool) is a Python-based, open-source, platform-independent utility to communicate with the ROM bootloader in Espressif chips. It requires your system to have Python installed, and some command line experience. Please use their instructions on how to get it up and running.
-
-> Note: you need Python 3 installed on your system to use esptool
-
-Flashing with esptool requires the same file as above. Open a terminal or command prompt and navigate to the location where you stored the binary file. Then, use the following commands (change the serial port and binary name):
+## Get the firmware code
+* Install the latest version of [Github CLI](https://github.com/cli/cli/releases/?ref=techielass.com). Click on _Show all assets_ to find the binary for your OS. Be sure to add git to your PATH.
+> For windows users, you can also use [git-scm](https://git-scm.com/download/win)
+* Verify git works by opening a terminal or command prompt and typing the `git version` command
+* In the terminal or prompt, navigate to a folder to store the firmware code in
+* Execute the command `git clone https://github.com/realto-energy/connect-p1dongle-firmware.git`. You now have a local copy of this repository.
+* If you want to update the local repository to the latest version, use `git pull -p` from inside this folder
+> This repository has multiple branches. `main` and `develop` are the most active. You might want to switch to `develop` for the latest firmware by using the command `git checkout develop`.
+## Setup your the Arduino IDE
+* Install [Arduino IDE 1.8.19](https://www.arduino.cc/en/software) (scroll down to _Legacy IDE_)
+* Open Arduino, go to _File_>_Preferences_. Add `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json` to the _Additional Boards Managers URLs_ field. Save.
+* Go to _Tools_>_Boards_>_Boards Manager_. Search for `esp32`. Install `esp32` by Espressif Systems version **2.0.7**.
+* Go to _Sketch_>_Include Library_>_Manage Libraries_. Search for and install the following libraries
+  * `M5Atom` by M5Stack version **0.1.0**
+  * `HttpClient` by Adrian McEwen version **2.2.0**
+  * `PubSubClient` by Nick O'Leary version **2.8.0**
+  * `ArduinoJSon` by Benoit Blanchon version **6.19.4**
+  * `elapsedMillis` by Peter Feerick version **1.0.6**
+* Download the following libraries
+  * [ESPAsyncWebserver](https://github.com/me-no-dev/ESPAsyncWebServer/archive/master.zip)
+  * [AsyncTCP](https://github.com/me-no-dev/AsyncTCP/archive/master.zip)
+* In the Arduino IDE, go to _Sketch_>_Include Library_>_Add .zip Library_ and select the libraries you’ve just downloaded
+* Install the [ESP32 Filesystem Uploader](https://randomnerdtutorials.com/install-esp32-filesystem-uploader-arduino-ide/)
+* Replace the default WiFiClientSecure library with the one included in this repository
+  * Find the default library. E.g. in standard Windows installs, this should be somewhere like `C:\Users\**YOURUSERNAME**\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.7\libraries`
+  * Overwrite with the WiFiClientSecure folder included in this repository
+* Change the ESP32 partition table
+> As of ESP32-arduino core 2.07, a coredump partition is reserved to store core crash debug dumps. This modifies the space available to the SPIFFS partition, making it incompatible with firmware developed on previous versions of the ESP core.
+  * Find the default `min_spiffs.csv` partition table. E.g. in standard Windows installs, this should be somewhere like `C:\Users\**YOURUSERNAME**\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.7\tools\partitions`
+  * Open the `min_spiffs.csv` file
+  * Remove the `coredump` line
+  * Edit the `spiffs` line so it ends with `0x30000,`. The file should look like this
 ```
-esptool --port COM3 erase_flash
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0x1E0000,
+app1,     app,  ota_1,   0x1F0000,0x1E0000,
+spiffs,   data, spiffs,  0x3D0000,0x30000,
 ```
-```
-esptool --port COM3 write_flash 0x0000 connect-p1dongle-merged-flash.bin
-```
-> Note: depending on how you installed esptool, you might need to prefix the commands with `python3 -m`
-
-After uploading has been completed you need to restart the ESP32, e.g. by pressing the reset button on the side if you use an M5 ATOM.  If using an M5 ATOM, the LED should first turn red, then green. This means the firmware flashing has executed successfully.
+## Compiling the firmware
+* Restart the Arduino IDE
+* Open the `connect-p1dongle-firmware.ino` file in this repository
+* Go to _Tools_>_Board_>_ESP32 Arduino_ and select _M5Stack-ATOM_
+* Go to _Tools_>_Upload Speed_ and select _115200_
+* Go to _Tools_>_Partition Scheme_ and select _Minimal SPIFFS (Large APPS with OTA)_
+* Connect the dongle through USB
+* Go to _Tools_>_Port_ and select the COM port of your dongle
+* Compile and upload the firmware to the dongle
+* When upload has finished, go to _Tools_>_ESP32 Sketch Data Upload_
+* You can now open a serial monitor to view debug output
