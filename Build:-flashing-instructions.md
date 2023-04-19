@@ -3,7 +3,7 @@ Instructions on how to get precompiled P1-dongle firmware loaded on your ESP32.
 ## Using binaries
 The easiest (and preferred) way of loading the firmware on your ESP32 is by using the pre-compiled binaries, which you can find in the [/bin](https://github.com/plan-d-io/P1-dongle/tree/main/bin) folder. You will need the `P1-dongle-merged-flash.bin` file.
 
-These binaries are compiled for a ESP32-PICO-D4 with a flash size of at least 4MB. If you have another ESP32 microcontroller, you will need to compile them yourself (see [Build: compiling instructions](https://github.com/plan-d-io/P1-dongle/wiki/Build:-compiling-instructions)).
+These binaries are compiled for a ESP32-PICO-D4 with a flash size of at least 4MB. If you have another ESP32 microcontroller, you will need to compile them yourself (see [Build: compiling instructions](https://github.com/realto-energy/connect-p1dongle-firmware/wiki/Build:-compiling-instructions)).
 
 Note that in order to download binaries from Github, you need to click the `Download` button after opening them.  
 ![](images/flash_flashtool_download.PNG)
