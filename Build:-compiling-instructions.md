@@ -3,7 +3,7 @@ Instructions on how to setup the Arduino IDE to edit and compile the firmware on
 ### Prerequisites
 _This guide is aimed towards Windows users, but the instructions are general enough to be useful for users of other OS'es as well._
 * Arduino IDE 1.8.19
-* arduino-esp32 core 2.0.7
+* arduino-esp32 core 2.0.8
 * Modified [WiFiClientSecure library](https://github.com/realto-energy/connect-p1dongle-firmware/tree/main/WiFiClientSecure)
 > The default WiFiClientSecure doesn't support TLS certificate bundle streaming from SPIFFS
 * GitHub CLI or Desktop
@@ -20,7 +20,7 @@ _This guide is aimed towards Windows users, but the instructions are general eno
 ## Setup your the Arduino IDE
 * Install [Arduino IDE 1.8.19](https://www.arduino.cc/en/software) (scroll down to _Legacy IDE_)
 * Open Arduino, go to _File_>_Preferences_. Add `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json` to the _Additional Boards Managers URLs_ field. Save.
-* Go to _Tools_>_Boards_>_Boards Manager_. Search for `esp32`. Install `esp32` by Espressif Systems version **2.0.7**.
+* Go to _Tools_>_Boards_>_Boards Manager_. Search for `esp32`. Install `esp32` by Espressif Systems version **2.0.8**.
 * Go to _Sketch_>_Include Library_>_Manage Libraries_. Search for and install the following libraries
   * `M5Atom` by M5Stack version **0.1.0**
   * `HttpClient` by Adrian McEwen version **2.2.0**
