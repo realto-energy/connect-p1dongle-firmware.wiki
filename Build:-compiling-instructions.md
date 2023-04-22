@@ -20,7 +20,8 @@ _This guide is aimed towards Windows users, but the instructions are general eno
 > This repository has multiple branches. `main` and `develop` are the most active. You might want to switch to `develop` for the latest firmware by using the command `git checkout develop`.
 ## Setup your the Arduino IDE
 * Install [Arduino IDE 1.8.19](https://www.arduino.cc/en/software) (scroll down to _Legacy IDE_)
-* Open Arduino, go to _File_>_Preferences_. Add `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json` to the _Additional Boards Managers URLs_ field. Save.
+* Open Arduino, go to _File_>_Preferences_. Add `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json` to the _Additional Boards Managers URLs_ field. 
+* While you are here, also tick the `compilation` and `upload` options for verbose output, set compiler warnings to default and tick `Display line numbers`. Save.
 * Go to _Tools_>_Boards_>_Boards Manager_. Search for `esp32`. Install `esp32` by Espressif Systems version **2.0.8**.
 * Go to _Sketch_>_Include Library_>_Manage Libraries_. Search for and install the following libraries
   * `M5Atom` by M5Stack version **0.1.0** (and all dependencies)
