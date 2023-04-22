@@ -12,7 +12,7 @@ _This guide is aimed towards Windows users, but the instructions are general eno
 ## Get the firmware code
 * Install the latest version of [Github CLI](https://github.com/cli/cli/releases/?ref=techielass.com). Click on _Show all assets_ to find the binary for your OS. Be sure to add git to your PATH.
 > Windows users, you can also use [git-scm](https://git-scm.com/download/win) (recommended)
-* When prompted, select `main` as the name for the main branch. The rest of the options may remain default.
+* When prompted, select `main` as the name for the main branch. The rest of the installer options may remain default.
 * Verify git works by opening a terminal or command prompt and typing the `git version` command
 * In the terminal or prompt, navigate to a folder to store the firmware code in
 * Execute the command `git clone https://github.com/realto-energy/connect-p1dongle-firmware.git`. You now have a local copy of this repository.
