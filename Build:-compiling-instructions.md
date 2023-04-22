@@ -23,7 +23,7 @@ _This guide is aimed towards Windows users, but the instructions are general eno
 * Open Arduino, go to _File_>_Preferences_. Add `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json` to the _Additional Boards Managers URLs_ field. Save.
 * Go to _Tools_>_Boards_>_Boards Manager_. Search for `esp32`. Install `esp32` by Espressif Systems version **2.0.8**.
 * Go to _Sketch_>_Include Library_>_Manage Libraries_. Search for and install the following libraries
-  * `M5Atom` by M5Stack version **0.1.0**
+  * `M5Atom` by M5Stack version **0.1.0** (and all dependencies)
   * `HttpClient` by Adrian McEwen version **2.2.0**
   * `PubSubClient` by Nick O'Leary version **2.8.0**
   * `ArduinoJSon` by Benoit Blanchon version **6.19.4**
