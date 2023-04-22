@@ -61,4 +61,4 @@ spiffs,   data, spiffs,  0x3D0000,0x30000,
 * Go to _Tools_>_Port_ and select the COM port of your dongle
 * Compile and upload the firmware to the dongle
 * When upload has finished, go to _Tools_>_ESP32 Sketch Data Upload_
-* You can now open a serial monitor to view debug output
+* You can now open a serial monitor to view debug output. Don't forget to set the baud rate of serial monitor to 115200.
