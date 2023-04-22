@@ -34,11 +34,11 @@ _This guide is aimed towards Windows users, but the instructions are general eno
 * In the Arduino IDE, go to _Sketch_>_Include Library_>_Add .zip Library_ and select the libraries you’ve just downloaded
 * Install the [ESP32 Filesystem Uploader](https://randomnerdtutorials.com/install-esp32-filesystem-uploader-arduino-ide/)
 * Replace the default WiFiClientSecure library with the one included in this repository
-  * Find the default library. E.g. in standard Windows installs, this should be somewhere like `C:\Users\**YOURUSERNAME**\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.7\libraries`
+  * Find the default library. E.g. in standard Windows installs, this should be somewhere like `C:\Users\**YOURUSERNAME**\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.8\libraries`
   * Overwrite with the WiFiClientSecure folder included in this repository
 * Change the ESP32 partition table
 > As of ESP32-arduino core 2.07, a coredump partition is reserved to store core crash debug dumps. This modifies the space available to the SPIFFS partition, making it incompatible with firmware developed on previous versions of the ESP core. This edit reverts that change.
-  * Find the default `min_spiffs.csv` partition table. E.g. in standard Windows installs, this should be somewhere like `C:\Users\**YOURUSERNAME**\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.7\tools\partitions`
+  * Find the default `min_spiffs.csv` partition table. E.g. in standard Windows installs, this should be somewhere like `C:\Users\**YOURUSERNAME**\AppData\Local\Arduino15\packages\esp32\hardware\esp32\2.0.8\tools\partitions`
   * Open the `min_spiffs.csv` file
   * Remove the `coredump` line
   * Edit the `spiffs` line so it ends with `0x30000,`. The file should look like this
