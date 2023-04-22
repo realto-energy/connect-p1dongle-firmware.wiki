@@ -44,6 +44,6 @@ esptool --port COM3 erase_flash
 ```
 esptool --port COM3 write_flash 0x0000 P1-dongle-merged-flash.bin
 ```
-> Note: depending on how you installed esptool, you might need to prefix the commands with `python3 -m`
+> Note: depending on how you installed esptool, you might need to prefix the commands with `python -m` or `python3 -m`, or use `esptool.py` or `esptool.exe`.
 
 After uploading has been completed you need to restart the ESP32, e.g. by pressing the reset button on the side if you use an M5 ATOM.  If using an M5 ATOM, the LED should first turn red, then green. This means the firmware flashing has executed successfully.
