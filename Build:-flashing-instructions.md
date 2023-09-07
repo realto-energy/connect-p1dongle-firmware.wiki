@@ -1,7 +1,7 @@
 **Only required for DIY builds!**  
 Instructions on how to get precompiled P1-dongle firmware loaded on your ESP32.
 ## Using binaries
-The easiest (and preferred) way of loading the firmware on your ESP32 is by using the pre-compiled binaries, which you can find in the [/bin](https://github.com/plan-d-io/P1-dongle/tree/main/bin) folder. You will need the `P1-dongle-merged-flash.bin` file.
+The easiest (and preferred) way of loading the firmware on your ESP32 is by using the pre-compiled binaries, which you can find in the [/bin](https://github.com/plan-d-io/P1-dongle/tree/main/bin) folder. You will need the `connect-p1dongle-merged-flash.bin` file.
 
 These binaries are compiled for a ESP32-PICO-D4 with a flash size of at least 4MB. If you have another ESP32 microcontroller, you will need to compile them yourself (see [Build: compiling instructions](https://github.com/realto-energy/connect-p1dongle-firmware/wiki/Build:-compiling-instructions)).
 
@@ -22,7 +22,7 @@ In the following screen, be sure to select the right `COM` port your ESP32 is at
 After clicking `ERASE`, wait for the green box to display `FINISH`.  
 
 Next you need to add the firmware file and set the right memory location on the ESP32 to flash them to.
-- `P1-dongle-merged-flash.bin`@ 0x0000
+- `connect-p1dongle-merged-flash.bin`@ 0x0000
 
 All other options should be left like in the example above.
 
@@ -42,7 +42,7 @@ Flashing with esptool requires the same file as above. Open a terminal or comman
 esptool --port COM3 erase_flash
 ```
 ```
-esptool --port COM3 write_flash 0x0000 P1-dongle-merged-flash.bin
+esptool --port COM3 write_flash 0x0000 connect-p1dongle-merged-flash.bin
 ```
 > Note: depending on how you installed esptool, you might need to prefix the commands with `python -m` or `python3 -m`, or use `esptool.py` or `esptool.exe`.
 
